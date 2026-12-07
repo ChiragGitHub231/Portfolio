@@ -1,121 +1,176 @@
 import React, { useEffect, useState } from "react";
-import Image2 from "../assets/image2.jpg";
+import { motion, AnimatePresence } from "motion/react";
+import { Download, ArrowRight, Github, Mail } from "lucide-react";
+import Image3 from "../assets/personal_image.jpg";
+
+const roles = [
+  "Passionate Software Engineer",
+  "Full Stack Developer",
+  "Quick Learner",
+];
 
 const Home = () => {
-  const lines = [
-    "Passionate Software Engineer",
-    "Full Stack Developer",
-    "Quick Learner",
-  ];
-
-  const [visibleIndex, setVisibleIndex] = useState(0);
+  const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisibleIndex((prev) => (prev + 1) % lines.length);
-    }, 2500); // change every 2.5 seconds
-    return () => clearTimeout(timer);
-  }, [visibleIndex, lines.length]);
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <section
       id="home"
-      className="max-w-7xl h-[60vh] sm:h-[80vh] scroll-mt-24 flex items-center justify-center px-4 sm:px-6 lg:px-30"
+      className="relative overflow-hidden bg-dot-grid pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32 scroll-mt-20"
     >
-      <div className="mx-auto w-full">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-16">
-          {/* Left side - Text content */}
-          <div className="flex flex-col space-y-4 sm:space-y-6 lg:space-y-8 w-full lg:w-1/2 text-center lg:text-left">
-            <div className="space-y-2 sm:space-y-4">
-              <h1 className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold">
-                Hi, I am
-              </h1>
-              <h1 className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold">
+      {/* Ambient Radial Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] h-[420px] rounded-full bg-indigo-500/15 dark:bg-indigo-500/20 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-0 w-[380px] h-[300px] rounded-full bg-violet-500/10 dark:bg-cyan-500/10 blur-[110px]"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+          {/* Left Content */}
+          <div className="w-full lg:w-3/5 text-center lg:text-left flex flex-col items-center lg:items-start">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] transition-colors duration-300"
+            >
+              Hi, I&apos;m{" "}
+              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-300 bg-clip-text text-transparent">
                 Chirag Bhundiya
-              </h1>
-            </div>
+              </span>
+            </motion.h1>
 
-            {/* Container for cycling text */}
-            <div className="relative h-8 sm:h-10 md:h-12 lg:h-16 overflow-hidden w-full">
-              {lines.map((line, idx) => {
-                const prevIndex =
-                  visibleIndex === 0 ? lines.length - 1 : visibleIndex - 1;
+            {/* Kinetic Role Switcher */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.16 }}
+              className="mt-4 h-10 sm:h-12 flex items-center justify-center lg:justify-start overflow-hidden"
+            >
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={roles[roleIndex]}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -18 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-700 dark:text-slate-200"
+                >
+                  {roles[roleIndex]}
+                </motion.p>
+              </AnimatePresence>
+            </motion.div>
 
-                let translateY = 20;
-                let opacity = 0;
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24 }}
+              className="mt-5 max-w-xl text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed transition-colors duration-300"
+            >
+              Building scalable web applications powered by cloud and AI
+              technologies, along with intelligent RAG-based and intent-driven
+              chatbots and automated workflows.
+            </motion.p>
 
-                if (idx === visibleIndex) {
-                  translateY = 0;
-                  opacity = 1;
-                } else if (idx === prevIndex) {
-                  translateY = -20;
-                  opacity = 0;
-                }
-
-                return (
-                  <span
-                    key={idx}
-                    className="absolute text-nowrap left-0 w-full text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold transition-all duration-700 ease-in-out"
-                    style={{
-                      transform: `translateY(${translateY}px)`,
-                      opacity,
-                      top: 0,
-                    }}
-                  >
-                    {line}
-                  </span>
-                );
-              })}
-            </div>
-
-            {/* Download CV Button */}
-            <div>
-              <a
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.32 }}
+              className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4"
+            >
+              <motion.a
                 href="./Chirag_Bhundiya.pdf"
                 download
-                className="inline-block px-6 py-3 text-white font-semibold bg-gradient-to-r from-blue-500 to-purple-500 rounded-full hover:scale-105 hover:shadow-lg transition-transform duration-300"
+                whileHover={{ scale: 1.03, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition-all duration-200"
               >
-                Download CV
+                <Download className="w-4 h-4" />
+                <span>Download CV</span>
+              </motion.a>
+
+              <motion.a
+                href="#projects"
+                whileHover={{ scale: 1.03, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-slate-800 dark:text-white bg-white dark:bg-white/5 border border-slate-300 dark:border-white/15 hover:border-indigo-400 dark:hover:border-indigo-400/50 shadow-sm transition-colors duration-200"
+              >
+                <span>View Projects</span>
+                <ArrowRight className="w-4 h-4" />
+              </motion.a>
+            </motion.div>
+
+            {/* Quick Links */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="mt-8 flex items-center gap-4 text-slate-500 dark:text-slate-400"
+            >
+              <a
+                href="https://github.com/ChiragGitHub231"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                className="p-2.5 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-400/40 transition-colors duration-200"
+              >
+                <Github className="w-5 h-5" />
               </a>
-            </div>
+              <a
+                href="mailto:chiragbhundiya433@gmail.com"
+                aria-label="Send Email"
+                className="p-2.5 rounded-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-400/40 transition-colors duration-200"
+              >
+                <Mail className="w-5 h-5" />
+              </a>
+            </motion.div>
           </div>
 
-          {/* Right side - Avatar */}
-          <div className="w-full lg:w-1/2 flex justify-center">
-            <div className="relative">
-              <img
-                src={Image2}
-                alt="Chirag Bhundiya"
-                className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 xl:w-80 xl:h-80 rounded-full object-cover shadow-2xl opacity-0 animate-fadeIn border-4 border-white/10"
-                style={{
-                  animationFillMode: "forwards",
-                  animationDuration: "1s",
-                  animationTimingFunction: "ease-in-out",
-                  animationDelay: "1.2s",
-                }}
-              />
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-8 h-8 bg-blue-500 rounded-full opacity-70 animate-pulse"></div>
-              <div
-                className="absolute -bottom-6 -left-6 w-12 h-12 bg-purple-500 rounded-full opacity-50 animate-pulse"
-                style={{ animationDelay: "0.5s" }}
-              ></div>
-            </div>
-          </div>
+          {/* Right Avatar */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: 0.6,
+              delay: 0.15,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="w-full lg:w-2/5 flex justify-center"
+          >
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="relative"
+            >
+              {/* Soft outer gradient glow */}
+              <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-indigo-500 via-violet-500 to-cyan-400 opacity-30 dark:opacity-45 blur-xl" />
+
+              <div className="relative p-1.5 rounded-3xl bg-gradient-to-tr from-indigo-500 via-violet-500 to-cyan-400 shadow-2xl">
+                <img
+                  src={Image3}
+                  alt="Chirag Bhundiya"
+                  className="w-64 sm:w-72 lg:w-80 aspect-[4/5] rounded-[20px] object-cover object-top bg-slate-100 dark:bg-slate-900 border-4 border-white dark:border-[#060913] transition-colors duration-300"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
-
-      {/* Tailwind keyframes for fadeIn */}
-      <style jsx>{`
-        @keyframes fadeIn {
-          to {
-            opacity: 1;
-          }
-        }
-        .animate-fadeIn {
-          animation-name: fadeIn;
-        }
-      `}</style>
     </section>
   );
 };

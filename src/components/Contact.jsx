@@ -1,57 +1,85 @@
 import React from "react";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { motion } from "motion/react";
+import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { SectionHeader } from "./MotionPrimitives";
+
+const contactItems = [
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "+91 88491 30900",
+    href: "tel:+918849130900",
+    action: "Call now",
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "chiragbhundiya433@gmail.com",
+    href: "mailto:chiragbhundiya433@gmail.com",
+    action: "Send email",
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "Vadodara, Gujarat, India",
+    href: null,
+    action: "Available for opportunities",
+  },
+];
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-8 sm:py-20 text-white scroll-mt-6">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Title */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            Contact Me
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto mt-4 rounded-full"></div>
-        </div>
+    <section
+      id="contact"
+      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto scroll-mt-16"
+    >
+      <SectionHeader
+        eyebrow="07 / CONTACT"
+        title="Get In Touch"
+        subtitle="Have a project in mind or want to connect? Feel free to reach out directly."
+      />
 
-        {/* Cards */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Phone Card */}
-          <div className="bg-[#1e293b] p-6 rounded-xl shadow-md hover:shadow-blue-500/30 border border-white/10 transition duration-300 text-center">
-            <div className="flex justify-center text-blue-400 text-3xl mb-4">
-              <Phone size={32} />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Phone</h3>
-            <a
-              href="tel:+918849130900"
-              className="text-gray-300"
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {contactItems.map((item, idx) => {
+          const Icon = item.icon;
+          const cardContent = (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              whileHover={{ y: -4 }}
+              className="group h-full p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 hover:border-indigo-400/60 dark:hover:border-indigo-400/40 transition-all duration-300 flex flex-col items-center text-center"
             >
-              +91 88491 30900
-            </a>
-          </div>
+              <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                <Icon className="w-5 h-5" />
+              </div>
 
-          {/* Email Card */}
-          <div className="bg-[#1e293b] p-6 rounded-xl shadow-md hover:shadow-blue-500/30 border border-white/10 transition duration-300 text-center">
-            <div className="flex justify-center text-blue-400 text-3xl mb-4">
-              <Mail size={32} />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Email</h3>
-            <a
-              href="mailto:chiragbhundiya433@gmail.com"
-              className="text-gray-300"
-            >
-              chiragbhundiya433@gmail.com
-            </a>
-          </div>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                {item.label}
+              </h3>
 
-          {/* Address Card */}
-          <div className="bg-[#1e293b] p-6 rounded-xl shadow-md hover:shadow-blue-500/30 border border-white/10 transition duration-300 text-center">
-            <div className="flex justify-center text-blue-400 text-3xl mb-4">
-              <MapPin size={32} />
+              <p className="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 break-all">
+                {item.value}
+              </p>
+
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                <span>{item.action}</span>
+                {item.href && <ArrowUpRight className="w-3.5 h-3.5" />}
+              </span>
+            </motion.div>
+          );
+
+          return item.href ? (
+            <a key={item.label} href={item.href} className="block h-full">
+              {cardContent}
+            </a>
+          ) : (
+            <div key={item.label} className="h-full">
+              {cardContent}
             </div>
-            <h3 className="text-xl font-semibold mb-2">Address</h3>
-            <p className="text-gray-300">Vadodara, Gujarat, India</p>
-          </div>
-        </div>
+          );
+        })}
       </div>
     </section>
   );
